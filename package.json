@@ -1,0 +1,14 @@
+{
+  "name": "campusconnect-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusConnect College Management System (MERN)",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
