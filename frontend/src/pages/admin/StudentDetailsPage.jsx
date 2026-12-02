@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CreditCard, Upload } from 'lucide-react';
-import api, { extractErrorMessage } from '../../api/client';
+import api, { extractErrorMessage, resolveFileUrl } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Card } from '../../components/ui/Card';
@@ -106,7 +106,7 @@ export default function StudentDetailsPage({ selfMode = false }) {
           <div className="flex flex-col items-center text-center">
             {student.profilePhotoUrl ? (
               <img
-                src={student.profilePhotoUrl}
+                src={resolveFileUrl(student.profilePhotoUrl)}
                 alt={student.fullName}
                 className="w-28 h-28 rounded-full object-cover border-2 border-slate-200"
               />
@@ -165,7 +165,7 @@ export default function StudentDetailsPage({ selfMode = false }) {
             </div>
             <div className="p-5 flex items-center gap-4">
               {idCard.profilePhotoUrl ? (
-                <img src={idCard.profilePhotoUrl} alt={idCard.fullName} className="w-20 h-24 object-cover rounded-lg border border-slate-300" />
+                <img src={resolveFileUrl(idCard.profilePhotoUrl)} alt={idCard.fullName} className="w-20 h-24 object-cover rounded-lg border border-slate-300" />
               ) : (
                 <div className="w-20 h-24 rounded-lg bg-slate-100 border border-slate-300 flex items-center justify-center text-lg font-bold text-slate-600">
                   {idCard.fullName?.slice(0, 2).toUpperCase()}

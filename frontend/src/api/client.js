@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
+const baseURL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+const apiOrigin = baseURL.startsWith('http') ? baseURL.replace(/\/api$/, '') : '';
+
+export const resolveFileUrl = (url) => {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  return `${apiOrigin}${url.startsWith('/') ? url : `/${url}`}`;
+};
 
 let csrfTokenMemory = null;
 

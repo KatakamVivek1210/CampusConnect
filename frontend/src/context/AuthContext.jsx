@@ -22,7 +22,24 @@ export function AuthProvider({ children }) {
       setUser(data?.user || null);
       setProfile(data?.profile || null);
       if (data?.csrfToken) setCsrfToken(data.csrfToken);
-    } catch {
+    } catch (err) {
+      if (err?.response?.status === 401) {
+        try {
+          const csrfRes = await api.get('/auth/csrf-token');
+          if (csrfRes.data?.data?.csrfToken) {
+            setCsrfToken(csrfRes.data.data.csrfToken);
+          }
+          await api.post('/auth/refresh');
+          const retryRes = await api.get('/auth/me');
+          const retryData = retryRes.data?.data;
+          setUser(retryData?.user || null);
+          setProfile(retryData?.profile || null);
+          if (retryData?.csrfToken) setCsrfToken(retryData.csrfToken);
+          return;
+        } catch {
+          // No valid refresh session
+        }
+      }
       setUser(null);
       setProfile(null);
     } finally {

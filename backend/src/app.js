@@ -45,8 +45,12 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      const allowed = env.clientUrl.split(',').map((u) => u.trim());
-      if (!origin || allowed.includes(origin)) {
+      const allowed = env.clientUrl
+        .split(',')
+        .map((u) => u.trim().replace(/\/+$/, ''))
+        .filter(Boolean);
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : origin;
+      if (!normalizedOrigin || allowed.includes(normalizedOrigin)) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -67,6 +71,13 @@ if (!env.isTest) {
 }
 
 app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+
+app.get('/', (_req, res) => {
+  return sendSuccess(res, {
+    message: 'CampusConnect API is running',
+    data: { health: '/api/health' },
+  });
+});
 
 app.get('/api/health', (_req, res) => {
   return sendSuccess(res, {

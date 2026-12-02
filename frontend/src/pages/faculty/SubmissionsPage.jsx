@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckSquare, ExternalLink } from 'lucide-react';
-import api, { extractErrorMessage } from '../../api/client';
+import api, { extractErrorMessage, resolveFileUrl } from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 import { Card } from '../../components/ui/Card';
 import DataTable from '../../components/ui/DataTable';
@@ -67,7 +67,7 @@ export default function SubmissionsPage() {
     {
       header: 'File',
       render: (r) => (
-        <a href={r.fileUrl} target="_blank" rel="noreferrer" className="text-blue-700 text-xs font-medium inline-flex items-center gap-1 hover:underline">
+        <a href={resolveFileUrl(r.fileUrl)} target="_blank" rel="noreferrer" className="text-blue-700 text-xs font-medium inline-flex items-center gap-1 hover:underline">
           <ExternalLink className="w-3.5 h-3.5" />
           {r.fileName || 'View File'}
         </a>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Eye, Megaphone, Paperclip, Pin, Plus, Trash2 } from 'lucide-react';
-import api, { extractErrorMessage } from '../../api/client';
+import api, { extractErrorMessage, resolveFileUrl } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Card } from '../../components/ui/Card';
@@ -185,7 +185,7 @@ export default function AnnouncementsPage() {
                   <p className="text-sm text-slate-600 whitespace-pre-line">{n.content}</p>
                   {n.attachmentUrl && (
                     <a
-                      href={n.attachmentUrl}
+                      href={resolveFileUrl(n.attachmentUrl)}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:underline pt-1"

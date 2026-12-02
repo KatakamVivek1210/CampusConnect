@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FileText, Paperclip, Plus, Upload } from 'lucide-react';
-import api, { extractErrorMessage } from '../../api/client';
+import api, { extractErrorMessage, resolveFileUrl } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Card } from '../../components/ui/Card';
@@ -143,7 +143,7 @@ export default function AssignmentsPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-3 border-t border-slate-100">
                   <span>Max Marks: <strong>{a.maxMarks}</strong></span>
                   {a.instructionsUrl && (
-                    <a href={a.instructionsUrl} target="_blank" rel="noreferrer" className="text-blue-700 font-medium inline-flex items-center gap-1 hover:underline">
+                    <a href={resolveFileUrl(a.instructionsUrl)} target="_blank" rel="noreferrer" className="text-blue-700 font-medium inline-flex items-center gap-1 hover:underline">
                       <Paperclip className="w-3.5 h-3.5" />
                       Instructions
                     </a>

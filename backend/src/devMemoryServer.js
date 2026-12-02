@@ -8,6 +8,7 @@ const startWithInMemoryMongo = async () => {
   console.info('Starting CampusConnect with embedded MongoDB replica set (dev:memory mode)...');
   const replSet = await MongoMemoryReplSet.create({
     replSet: { count: 1, storageEngine: 'wiredTiger' },
+    instanceOpts: [{ launchTimeout: 30000 }],
   });
   const uri = replSet.getUri();
   await connectDB(uri);

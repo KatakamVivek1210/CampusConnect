@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, FolderOpen, Plus, Trash2 } from 'lucide-react';
-import api, { extractErrorMessage } from '../../api/client';
+import api, { extractErrorMessage, resolveFileUrl } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { Card } from '../../components/ui/Card';
@@ -99,7 +99,7 @@ export default function StudyMaterialsPage() {
       header: 'Actions',
       render: (r) => (
         <div className="flex items-center gap-2">
-          <a href={r.fileUrl} target="_blank" rel="noreferrer">
+          <a href={resolveFileUrl(r.fileUrl)} target="_blank" rel="noreferrer">
             <Button variant="secondary" size="sm">
               <Download className="w-3.5 h-3.5" />
               Download

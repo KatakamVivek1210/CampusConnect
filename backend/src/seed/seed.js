@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import dns from 'node:dns';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB, disconnectDB } from '../config/db.js';
@@ -259,9 +260,31 @@ export const seedDatabase = async () => {
   console.info('CampusConnect seed data created successfully.');
 };
 
+const connectWithDnsFallback = async () => {
+  try {
+    return await connectDB();
+  } catch (err) {
+    if (err?.code === 'ECONNREFUSED' && err?.syscall === 'querySrv') {
+      console.warn('DNS SRV lookup refused by local resolver; retrying with public DNS (8.8.8.8, 1.1.1.1)...');
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+      return connectDB();
+    }
+    throw err;
+  }
+};
+
+export const seedIfEmpty = async () => {
+  const existingUsers = await User.countDocuments();
+  if (existingUsers > 0) {
+    return { seeded: false, existingUsers };
+  }
+  await seedDatabase();
+  return { seeded: true, existingUsers: 0 };
+};
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
-  connectDB()
+  connectWithDnsFallback()
     .then(() => seedDatabase())
     .then(() => disconnectDB())
     .then(() => process.exit(0))

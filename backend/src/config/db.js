@@ -1,13 +1,25 @@
 import mongoose from 'mongoose';
+import dns from 'node:dns';
 import env from './env.js';
 
 export const connectDB = async (uri = env.mongodbUri) => {
   mongoose.set('strictQuery', true);
-  const conn = await mongoose.connect(uri, {
-    autoIndex: true,
-    serverSelectionTimeoutMS: 10000,
-  });
-  return conn;
+  try {
+    const conn = await mongoose.connect(uri, {
+      autoIndex: true,
+      serverSelectionTimeoutMS: 10000,
+    });
+    return conn;
+  } catch (err) {
+    if (err?.code === 'ECONNREFUSED' && err?.syscall === 'querySrv') {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+      return mongoose.connect(uri, {
+        autoIndex: true,
+        serverSelectionTimeoutMS: 10000,
+      });
+    }
+    throw err;
+  }
 };
 
 export const disconnectDB = async () => {
